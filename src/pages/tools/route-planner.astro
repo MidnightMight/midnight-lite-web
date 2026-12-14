@@ -19,7 +19,7 @@ const FAQ = [
   ["How are hills worked out?",
     "From Geoscience Australia's LiDAR terrain model (bare earth, about 10 m detail), so trees and buildings don't add fake climbs. Each route shows the total climb and descent, the steepest grade, an elevation profile and, for e-scooters and e-bikes, a rough battery estimate."],
   ["Is it free, and does it track me?",
-    "It is free, with no account. The route is worked out in your browser and nothing is sent to Midnight Lite. Place searches, and the street names looked up for points you tap, go to Photon (komoot); the map tiles come from OpenStreetMap."],
+    "It is free, with no account. The route is worked out in your browser and nothing is sent to Midnight Lite. Place searches, and the street names looked up for points you tap, go to Photon (komoot). The map pictures come from Midnight Lite's own map file on Cloudflare (or OpenStreetMap if you pick OSM classic), which, like any online map, shows which area you're looking at."],
 ];
 const jsonld = [
   { "@context": "https://schema.org", "@type": "WebApplication", name: "Bike and e-scooter route planner (SE Queensland)",
@@ -230,7 +230,7 @@ const jsonld = [
           alt="The planner's road rules table, turn-by-turn directions with a rest stop, and Google Maps links">
         <figcaption>The rules it follows for your ride, turn-by-turn directions, and the route split into Google Maps parts.</figcaption>
       </figure>
-      <p>More pictures and the story behind it: <a href="/blog/ride-route-planner/">building the ride route planner</a>.</p>
+      <p>How to use every option: <a href="/projects/ride-route-planner/">the route planner guide</a>. The story behind it: <a href="/blog/ride-route-planner/">building the ride route planner</a> and <a href="/blog/route-planner-own-maps-and-speed-limits/">what changed since launch</a>.</p>
 
       <h2>Questions</h2>
       {FAQ.map(([q, a]) => <details class="pmd-faq"><summary>{q}</summary><p>{a}</p></details>)}

@@ -3,7 +3,7 @@ title: Building a bike and e-scooter route planner for SE Queensland
 description: How the ride route planner works, the rules it follows, and the problems along the way, from fake hills to ferry gangways and Google Maps moving the start onto the street.
 date: 2026-10-24
 topic: web
-project: this-website
+project: ride-route-planner
 cover: /img/uploads/route-planner-desktop.webp
 video: ''
 draft: false
@@ -60,7 +60,7 @@ Rules change, and a planner that silently gets them wrong is worse than none. So
 **Finding the route.** The route search (A\*, the classic shortest-path method) runs in your browser in the background, so the page stays responsive. Every segment gets a cost: its length times a factor for its kind (a bikeway costs 1, a main road a lot more, an illegal road is never used), plus extra for climbing, rough surfaces and crossings. Your options just change those factors, so there's nothing to download again. A cross-city route takes 10 to 30
 milliseconds.
 
-**Privacy.** Because the route is worked out on your device, your start and finish never come to me. Place search uses Photon (komoot) and the map tiles come from OpenStreetMap.
+**Privacy.** Because the route is worked out on your device, your start and finish never come to me. Place search uses Photon (komoot) and the map tiles come from OpenStreetMap. *(Update: the map now comes from my own map file. See the [December update](/blog/route-planner-own-maps-and-speed-limits/).)*
 
 ## Things that went wrong (and what fixed them)
 
