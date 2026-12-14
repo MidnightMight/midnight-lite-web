@@ -29,11 +29,15 @@ The speaker only listens for its wake word. Everything after that goes to a smal
 
 **The upgrade: Gemma on the CPU.** After a memory upgrade, I ran a much bigger model, Google's Gemma 4 (26B, a "mixture of experts" model that only uses part of itself per word), on the normal processor. I wrote a test bench from real Home Assistant requests and ran every candidate through it:
 
+<div class="chart" data-percent data-title="Share of my test questions each model got right">
+
 | Model | Home Assistant requests | Sensitive-topic questions | Result |
 |---|---|---|---|
 | Gemma 4 26B | **66 / 66** | **24 / 24** | Picked. About 3 seconds per answer |
 | Qwen3 30B | 22 / 66 | 16 / 24 | Answered in words instead of actually doing things |
 | Qwen 4 35B | — | — | Tested separately: strong, but mixed other languages into Thai answers |
+
+</div>
 
 The sensitive-topic set checks that a model gives straight, factual answers on topics some models refuse or slant. Since 7 December the speaker runs a version of Gemma with those refusals removed.
 
@@ -77,16 +81,81 @@ The voice is Kokoro, a local text-to-speech model. I mixed two of its voices int
 
 ## The wake word saga
 
-Most of the hard problems were about hearing the wake word.
+Most of the hard problems were about the wake word: the speaker has to hear it over music, and ignore everything else in the house.
+
+### Every wake word I've used
+
+1. **"Kenobi"** woke up about 5 times a day on the server fan's noise. Every false wake came from it, so it went.
+2. **"Hey Jarvis"** worked, but the speaker heard its own answer ("I'm Jarvis…") and cut itself off. Don't name the assistant after its wake word.
+3. **"Hey Mycroft"** was very good at hearing me, until a video in another room woke it up.
+4. **Community wake words** ("Hey Sophie", "Hey Friday", "Hey Ivy", "Hey Mona", "Iris"): I tested them all. Most woke up on ordinary speech.
+5. **My own "Hey Gemma"**, trained on my voice, the speaker's own music and hours of TV audio. Five training runs so far.
+6. **Now:** "Okay Nabu" plus "Hey Gemma". While the TV is on, an automation switches "Hey Gemma" off and makes the speaker less sensitive.
+
+### Waking up on ordinary speech
+
+First I tested the community wake words on 24 clips of ordinary sentences, read by generated voices. None of them contained a wake word, so every wake is a false one.
+
+<div class="chart" data-title="False wakes on 24 ordinary sentences (fewer is better)" data-unit="">
+
+| Wake word | False wakes |
+|---|---|
+| Hey Jarvis | 0 |
+| Hey Mycroft | 0 |
+| Hey Mona | 2 |
+| Iris | 4 |
+| Hey Sophie | 10 |
+| Hey Ivy | 11 |
+| Hey Friday | 14 |
+
+</div>
+
+"Iris" mostly woke on the word "iris". "Hey Mona" fired on "hey my dear".
+
+### Hearing my real voice
+
+Then I recorded myself on the speaker's own mic, stepping back about a metre every two tries, and counted the wakes offline.
+
+<div class="chart" data-percent data-title="Wake words heard in a quiet room, my voice">
+
+| Wake word | Heard |
+|---|---|
+| Hey Mycroft | 22 / 24 |
+| Iris | 33 / 39 |
+| Hey Sophie | 9 / 18 |
+| Hey Mona | 2 / 22 |
+
+</div>
+
+"Hey Mona" looked best on generated voices, but it barely heard me and woke 4 times on "Hey Mycroft". Testing on real recordings matters.
+
+With music at 70%, every one of them collapsed to between 1 and 4 hits in about 24 tries. When I recorded what the mic actually hears, my voice was buried so deep under the music that Whisper itself only caught about 2 of 20 tries. The real fix is distance and isolation, not more training. That's why the v2 case puts the mics at the bottom, as far from the speaker as possible.
+
+### Films wake it up
+
+Training "Hey Gemma" on the speaker's music made it far better over music. Then it woke up twice during a film. So I played whole films through the wake word models offline and counted.
+
+<div class="chart" data-title="False wakes during a whole film (fewer is better)">
+
+| Wake word | A Newport Christmas (84 min) | A second film |
+|---|---|---|
+| Okay Gemma | 23 | 22 |
+| Hey Gemma v3 (music) | 19 | 18 |
+| Hey Gemma v4 (training bug) | 40 | 37 |
+| Hey Gemma v5 (TV audio) | 7 | 6 |
+| Okay Nabu | 0 | 1 |
+| Hey Mycroft | 0 | — |
+
+</div>
+
+Version 4 should have learned from almost 8,000 clips of TV and audiobook audio, but the trainer silently reused old data and ignored them. It came out twice as bad. Version 5, with the TV clips really used, cut false wakes by about two thirds. "Hey Mycroft" was only tested on the first film.
+
+Then "Hey Gemma" woke during *Severance*, which has a character called Gemma. No training fixes a real name being said. That's why the TV automation switches "Hey Gemma" off while the TV is on, and "Okay Nabu" carries on.
+
+### Smaller fixes
 
 - **The chime cut off my words.** After the wake word the speaker played a chime, then waited before listening, so "what's the time" became "the time". The chime is off.
-- **Loud music drowned it out.** Above about 74% volume, the mics heard more music than me. That's why the v2 case puts the mics at the bottom, as far from the speaker as possible.
-- **Community wake words** woke up on ordinary conversation, or missed me. I tried several and dropped them.
-- **My own "Hey Gemma"** was trained on my voice and on the speaker's own music. It's the best so far: no false wakes while reading aloud, and far better over music.
-
-One lesson: retraining a wake word on music only helps so much. When I recorded what the mic actually hears, my voice was buried so deep under the music that Whisper itself only caught about 2 of 20 tries. The real fix is distance and isolation, not more training.
-
-To test all this fairly, I added a temporary recorder to the firmware that streams what the mic hears to the server. Then I count wakes offline instead of guessing.
+- **Test on recordings, not guesses.** I added a temporary recorder to the firmware that streamed what the mic hears to the server. Every number above comes from recordings like that, scored offline. The recorder is gone from the firmware now.
 
 ## Who's talking?
 

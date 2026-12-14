@@ -27,12 +27,16 @@ What I found:
 - It's lightly damped (Qts about 1.1–1.6). That rules out a bass port or a passive radiator. Both need a driver with Qts under about 0.6, and with this one they'd only add a boomy hump.
 - The old base had a sharp peak at about **480 Hz, +9 dB**. That was the "honky" sound.
 
+<div class="chart" data-title="Loudness by frequency, relative to 1 kHz" data-unit="dB">
+
 | Frequency | Old base | Driver in free air |
 |---|---|---|
 | 100 Hz | −22 dB | −18 dB |
 | 250 Hz | −9 dB | −1 dB |
 | 480–500 Hz | **+9 dB** | +1 dB |
 | 1–4 kHz | 0 to +4 dB | 0 to +7 dB |
+
+</div>
 
 Levels are relative to 1 kHz.
 

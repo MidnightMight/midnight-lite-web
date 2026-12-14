@@ -99,12 +99,16 @@ Every part prints in PETG with no supports.
 
 At high volume the wake word stopped working, at about 74%. Too much music reaches the mics. Before printing more parts, I simulated the sound around the speaker. It covers the air only, with the case as hard walls, and I compared different decks and foam.
 
+<div class="chart" data-title="Music reaching the mics, relative to the room, 1–2 kHz (more negative is better)" data-unit="dB">
+
 | Change | Music at the mics, relative to the room (1–2 kHz) |
 |---|---|
 | Flat deck, no foam | −1.1 dB |
 | 10 mm acoustic foam collar around the sleeve | −4.7 dB |
 | 10 mm melamine foam collar | −5.8 dB |
 | 20 mm melamine foam collar | −8.5 dB |
+
+</div>
 
 More negative is better. Tall cone-shaped decks made it worse. My first run was wrong, because the edge of the simulated space reflected sound back in, so I fixed that and ran it again.
 

@@ -1,6 +1,7 @@
 ---
 // Image and video lightbox used by project pages and build-log posts. The behaviour lives in
-// src/scripts/lightbox.js; this just provides the markup it hooks into.
+// src/scripts/lightbox.js; this just provides the markup it hooks into. It also loads
+// src/scripts/charts.js, which turns tables wrapped in <div class="chart"> into bar charts.
 ---
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image lightbox">
@@ -14,4 +15,5 @@
 
 <script>
   import '../scripts/lightbox.js';
+  import '../scripts/charts.js';
 </script>
