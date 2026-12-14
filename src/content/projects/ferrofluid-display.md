@@ -7,12 +7,13 @@ topics:
 tags:
   - KiCad
   - ESP32
-cover: /img/uploads/ferrofluid-v1-1-render-3d.webp
+  - 3D printing
+cover: /img/photos/ferrofluid-v2-assembled-leds.webp
 order: 1
 featured: true
 started: Sep 2026
-skills: PCB design, USB-C power delivery, power electronics
-tools: KiCad 10, XIAO ESP32S3
+skills: PCB design, USB-C power delivery, power electronics, 3D printing, acoustics
+tools: KiCad 10, XIAO ESP32S3, ESPHome, Bambu Lab X1C
 cost: ''
 video: ''
 link: ''
@@ -38,12 +39,29 @@ A Ø100 mm round board sits under a Seeed ReSpeaker XVF3800 and a XIAO ESP32S3 o
 - turns that into a clean **5 V rail** with a TPS565208 buck converter,
 - drives an **electromagnet** under the bottle with a PWM-switched MOSFET, which makes the ferrofluid move,
 - reads **two temperature sensors** so the coil can't cook itself,
-- drives an **addressable LED strip** that backlights the bottle.
+- has a socket for an **addressable LED strip** to backlight the bottle (left out of the first version for now).
 
 ## The build
 
-Every connection, part choice and calculation is written up with datasheet page references in the project's design notes, and each step gets its own build log below.
+It's a stack, from the bottom up: three legs filled with steel for weight, the ReSpeaker and my board hanging on rubber grommets with the mics facing down, a sealed 0.7 L speaker box, a cone deck that spreads the sound sideways, and a cap that holds the bottle and the electromagnet. Every part is 3D printed in PETG.
 
-## Result
+<div class="embed3d" data-src="/embed/ferrofluid-v2-3d.html" data-title="3D model of the ferrofluid speaker v2"><img src="/img/uploads/ferrofluid-v2-3d-poster.webp" alt="3D model of the v2 ferrofluid speaker: speaker box, cone deck, cap, bottle and electromagnet" loading="lazy"><button type="button">Open the 3D view</button></div>
 
-Boards (v1.1) ordered 21 October 2026: five assembled boards from JLCPCB. [Coming soon: photos and video of it working, and what I'd change next time.]
+The 3D model is the 18 November design. Spread the parts out or cut it in half to see inside.
+
+The mics sit as far from the speaker as they can, so the assistant can still hear me over the music. A simulated click shows the idea: the sound goes out sideways, and the box shields the mics underneath.
+
+![Animation: a click from the speaker spreads out sideways from under the cone deck, and only weaker waves reach the mics under the speaker box](/img/uploads/ferrofluid-v2-pulse-sim.gif)
+
+Every connection, part choice and calculation is written up with datasheet page references in the project's design notes, and each step has its own build log below.
+
+## Where it's at
+
+- **Board:** five v1.1 boards made and assembled by JLCPCB. The 9 V and 5 V rails work perfectly.
+- **Case:** the v2 stack is printed and stacked. The boards are still outside it on test leads.
+- **Ferrofluid:** follows the bass of the music, or the voice while the assistant talks.
+- **Wake word:** my own "Hey Gemma", trained on my voice and on the speaker's own music.
+
+<div class="vid"><video controls muted loop playsinline preload="metadata" poster="/img/photos/ferrofluid-v2-demo-poster.webp" aria-label="The v2 speaker on the bench, with the ferrofluid moving to music (no sound)"><source src="/img/photos/ferrofluid-v2-demo.webm" type="video/webm"><source src="/img/photos/ferrofluid-v2-demo.mp4" type="video/mp4"></video></div>
+
+Next: mount the boards inside, measure the new box and retune the EQ, then cover it in fabric.
