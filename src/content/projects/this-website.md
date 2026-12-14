@@ -6,12 +6,12 @@ topics:
   - web
 tags:
   - Astro
-cover: ''
+cover: /img/uploads/website-home.webp
 order: 2
 featured: true
 started: Jan 2024
 skills: Web design, front-end development
-tools: Astro, React, Cloudflare, GitHub Actions
+tools: Astro, React, three.js, Cloudflare Pages, GitHub
 cost: ''
 video: ''
 link: ''
@@ -40,3 +40,23 @@ I edit content through a small admin editor in the browser, which saves straight
 - **Oct 2026**
     - rebuilt around projects, videos and build logs (see the build log below).
     -  New tools! Bike, EUC, E-bike, and E-scooter Planner
+- **Dec 2026**
+    - Instagram link, and AI training crawlers blocked.
+    - Wider pictures on a computer, tap-to-enlarge thumbnails on phones, videos in the lightbox.
+    - 3D models you can turn and take apart inside a post.
+    - EUC ride log viewer: how-to steps, a sample ride and a FAQ.
+
+## What it looks like
+
+![The build log: posts with a topic filter, search and series in the sidebar](/img/uploads/website-build-log.webp)
+
+![A build log with a 3D model of the ferrofluid speaker opened in the page, parts spread out](/img/uploads/website-post-3d-view.webp)
+
+![A photo from a build log opened full screen in the lightbox](/img/uploads/website-lightbox.webp)
+
+![On a phone: the home page, a build log with tap-to-enlarge thumbnails, and a video playing in the lightbox](/img/uploads/website-phone.webp)
+
+![The tools page with the route planner and the EUC ride log viewer](/img/uploads/website-tools.webp)
+
+![The EUC ride log viewer's how-to steps with screenshots](/img/uploads/website-euc-viewer.webp)
+
