@@ -16,15 +16,15 @@ const project = d.project ? await getEntry("projects", d.project) : undefined;
 ---
 <Base title={d.title} description={d.description} image={d.cover} page="blog">
   <section class="page-hero">
-    <div class="wrap prose" style="max-width:860px">
+    <div class="wrap" style="max-width:1080px"><div class="prose" style="margin-inline:auto;max-width:46rem">
       <p class="eyebrow"><a href="/blog/">Build log</a> · {TOPICS[d.topic]}{project && <> · <a href={`/projects/${project.id}/`}>{project.data.title}</a></>}</p>
       <h1 style="font-size:clamp(2rem,5vw,3rem)">{d.title}</h1>
-      <p class="muted">{fmtDate(d.date)} · {readMins(post.body)} min read · by @midnightlite</p>
-    </div>
+      <p class="muted">{fmtDate(d.date)} · {readMins(post.body)} min read · by {site.handle}</p>
+    </div></div>
   </section>
   <section style="padding-top:20px">
-    <div class="wrap" style="max-width:860px">
-      <article class="prose">
+    <div class="wrap" style="max-width:1080px">
+      <article class="prose post-wide">
         {site.videos && d.video && <YouTube id={d.video} title={d.title} />}
         <Content />
       </article>

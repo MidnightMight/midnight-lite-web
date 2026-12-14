@@ -196,6 +196,33 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0
 .lightbox-close:hover { color: var(--amber); }
 .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.15); color: #fff; border: none; padding: .9rem 1rem; font-size: 1.4rem; cursor: pointer; border-radius: 8px; }
 .lightbox-prev { left: 1.2rem; } .lightbox-next { right: 1.2rem; }
+.lightbox-vid { background: #000; }
+/* Videos and 3D views inside posts and projects */
+.prose .vid { margin: 10px 0 6px; }
+.prose .vid video { display: block; width: 100%; max-height: 80vh; margin-inline: auto; border-radius: 12px; background: #000; }
+.prose .embed3d { position: relative; margin: 10px 0 6px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #e6ebea; }
+.prose .embed3d img { border: 0; border-radius: 0; margin: 0; width: 100%; }
+.prose .embed3d button { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); font: inherit; font-weight: 700;
+  background: var(--amber); color: #111; border: 2px solid #111; border-radius: 999px; padding: 12px 22px; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,.2); }
+.prose .embed3d.loaded { border: 0; background: none; }
+.prose .embed3d iframe { display: block; width: 100%; height: min(78vh, 680px); border: 0; }
+/* Build-log posts: text stays a comfortable column, pictures and videos get the full width on a computer */
+.post-wide.prose { max-width: none; }
+.prose.post-wide > * { max-width: 46rem; margin-left: auto; margin-right: auto; }
+.prose.post-wide > p:has(> img), .prose.post-wide > .vid, .prose.post-wide > .embed3d { max-width: 100%; }
+.post-wide > p:has(> img) img { max-height: 85vh; width: auto; margin-inline: auto; }
+.post-wide > .vid video { max-width: 520px; }
+/* Phones: pictures and videos become small thumbnails; a tap opens them full screen */
+@media (max-width: 720px) {
+  .prose p:has(> img), .prose .vid { position: relative; cursor: zoom-in; }
+  .prose p:has(> img) img, .prose .vid video { height: 190px; width: 100%; max-width: 100%; object-fit: cover; }
+  .prose .vid video { pointer-events: none; }
+  .prose p:has(> img)::after, .prose .vid::after { position: absolute; right: 10px; bottom: 14px; background: rgba(0,0,0,.6); color: #fff;
+    border-radius: 6px; padding: 2px 8px; font-size: .85rem; pointer-events: none; }
+  .prose p:has(> img)::after { content: "⤢ Tap to enlarge"; }
+  .prose .vid::after { content: "▶ Tap to play"; }
+  .prose .embed3d iframe { height: 70vh; }
+}
 
 /* EUC visualiser: the React app uses Tailwind class names; these are the few it needs (scoped to .euc, no Tailwind). */
 .euc .flex { display: flex; } .euc .grid { display: grid; } .euc .flex-col { flex-direction: column; } .euc .flex-wrap { flex-wrap: wrap; }
@@ -211,3 +238,4 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0
 .euc .hover\:bg-gray-50:hover { background: var(--amber-soft); } .euc .text-white { color: #fff; } .euc .text-left { text-align: left; } .euc .whitespace-nowrap { white-space: nowrap; }
 .euc .text-sm { font-size: .875rem; } .euc .text-lg { font-size: 1.125rem; } .euc .text-xl { font-size: 1.25rem; } .euc .font-medium { font-weight: 500; } .euc .font-semibold { font-weight: 600; }
 @media (max-width: 760px) { .euc .flex.p-4 { flex-direction: column; padding: 0; } .euc .w-64 { width: 100%; } .euc .h-\[90vh\] { height: auto; max-height: 50vh; } }
+.layout-2 article > p.prose img { max-height: 70vh; width: auto; margin-inline: auto; }

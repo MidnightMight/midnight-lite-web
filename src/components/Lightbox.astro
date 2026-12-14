@@ -1,5 +1,5 @@
 ---
-// Image lightbox modal used by project gallery pages. The behaviour lives in
+// Image and video lightbox used by project pages and build-log posts. The behaviour lives in
 // src/scripts/lightbox.js; this just provides the markup it hooks into.
 ---
 
@@ -7,6 +7,7 @@
   <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">&times;</button>
   <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">&#10094;</button>
   <img class="lightbox-img" id="lightbox-img" src="" alt="" />
+  <video class="lightbox-img lightbox-vid" id="lightbox-vid" controls playsinline loop muted hidden></video>
   <p class="lightbox-caption" id="lightbox-caption"></p>
   <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">&#10095;</button>
 </div>
