@@ -42,6 +42,7 @@ Uploaded images go to `public/img/uploads/`. The editor converts photos to WebP 
 | EUC World visualiser (React) | `src/euc/`, page `src/pages/tools/euc-visualiser.astro` |
 | Ride route planner | page `src/pages/tools/route-planner.astro` (UI, rules table, print/PDF, Google Maps links), router `src/pmd/router.worker.js` (A* in a Web Worker) |
 | Route planner map data | `public/data/pmd/seq-*.bin`, built from OpenStreetMap + elevation by `tools/pmd-graph/` (rebuild steps in its README) |
+| Photos (web-sized) | `public/img/photos/`, made by `node tools/photo-prep/prep.mjs <folder of camera JPEGs>`: max 2400px WebP, copyright tag, GPS/camera data stripped. Keep originals off the site |
 | Old URL redirects | `public/_redirects` |
 | Layout prototype + review PDFs | `design/` (not part of the build) |
 
