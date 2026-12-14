@@ -214,6 +214,24 @@ const jsonld = [
         <li><strong>Directions you can take with you:</strong> turn-by-turn steps with Street View links, GPX for your bike computer or phone,
           and a large-print page you can print or save as a PDF.</li>
       </ul>
+      <h2>What it looks like</h2>
+      <figure class="pmd-fig">
+        <img src="/img/uploads/route-planner-desktop.webp" width="1400" height="860" loading="lazy"
+          alt="The route planner on a desktop: a 35 km bike ride from Redcliffe to Brisbane city with a break stop">
+        <figcaption>On a computer: a 35 km ride from Redcliffe to the city, with a break stop on the way.</figcaption>
+      </figure>
+      <figure class="pmd-fig">
+        <img src="/img/uploads/route-planner-phone.webp" width="1200" height="1263" loading="lazy" style="max-width:440px"
+          alt="The route planner on a phone: choosing bicycle, e-bike or e-scooter, then the route with a stop">
+        <figcaption>On a phone: pick how you ride, then set the start, finish and any stops.</figcaption>
+      </figure>
+      <figure class="pmd-fig">
+        <img src="/img/uploads/route-planner-panels.webp" width="1220" height="560" loading="lazy"
+          alt="The planner's road rules table, turn-by-turn directions with a rest stop, and Google Maps links">
+        <figcaption>The rules it follows for your ride, turn-by-turn directions, and the route split into Google Maps parts.</figcaption>
+      </figure>
+      <p>More pictures and the story behind it: <a href="/blog/ride-route-planner/">building the ride route planner</a>.</p>
+
       <h2>Questions</h2>
       {FAQ.map(([q, a]) => <details class="pmd-faq"><summary>{q}</summary><p>{a}</p></details>)}
       <p class="hint">Rules checked {RULES_CHECKED}. Spotted something out of date, or know a speed limit the map is missing? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
@@ -225,6 +243,9 @@ const jsonld = [
   .pmd [hidden] { display: none !important; }
   .pmd-head { padding: 28px 0 12px; }
   .pmd-about { padding: 40px 0 56px; }
+  .pmd-fig { margin: 18px 0 26px; }
+  .pmd-fig img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  .pmd-fig figcaption { color: var(--muted); font-size: .92rem; margin-top: 6px; }
   .pmd-faq { border-bottom: 1px solid var(--line); padding: 4px 0; }
   .pmd-faq summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
   .pmd-faq p { margin: 0 0 12px; color: var(--muted); }

@@ -46,6 +46,17 @@ export const UNIT_MAP = {
     distance_total: "m",
 };
 
+// Trip distance in km. distance_total is the wheel's odometer, so use the trip's own
+// distance column, or the odometer's change over the ride when that is missing.
+function tripKm(rows) {
+    if (!rows.length) return "-";
+    const first = rows[0], last = rows.at(-1);
+    let m = null;
+    if (typeof last.distance === "number") m = last.distance - (typeof first.distance === "number" ? first.distance : 0);
+    else if (typeof last.distance_total === "number" && typeof first.distance_total === "number") m = last.distance_total - first.distance_total;
+    return m === null ? "-" : (m / 1000).toFixed(2);
+}
+
 // Helper: FitBounds for Leaflet Map
 function FitBounds({ coords }) {
     const map = useMap();
@@ -73,6 +84,7 @@ export default function CsvDashboard() {
         Papa.parse(file, {
             header: true,
             dynamicTyping: true,
+            skipEmptyLines: true, // a trailing newline otherwise becomes an empty last row (blank end stats)
             complete: (results) => {
                 const formattedData = results.data
                     .filter((row) => row[xAxis] !== undefined)
@@ -120,7 +132,7 @@ export default function CsvDashboard() {
                     <ul className="text-sm space-y-2">
                         <li>
                             <strong>Distance Traveled:</strong>{" "}
-                            {csvData.at(-1)?.distance_total ?? "-"} m
+                            {tripKm(csvData)} km
                         </li>
                         <li>
                             <strong>Max Speed:</strong>{" "}
