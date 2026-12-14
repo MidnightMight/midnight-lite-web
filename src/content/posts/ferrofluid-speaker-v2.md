@@ -11,9 +11,9 @@ draft: false
 
 The first case worked, but it had two problems I couldn't fix with small changes. The music sounded boxy, and once the volume went past about 74% the speaker couldn't hear its wake word anymore. So in the middle of November I stopped tweaking and redesigned the whole thing.
 
-<div class="vid"><video controls aria-label="The v2 speaker on the bench, with the ferrofluid moving to music (no sound)" muted loop playsinline preload="metadata" poster="/img/photos/ferrofluid-v2-demo-poster.webp"><source src="/img/photos/ferrofluid-v2-demo.webm" type="video/webm"><source src="/img/photos/ferrofluid-v2-demo.mp4" type="video/mp4"></video></div>
+<div class="vid"><video controls aria-label="Close-up of the ferrofluid in the bottle, blobs jumping and splitting to the music (no sound)" muted loop playsinline preload="metadata" poster="/img/photos/ferrofluid-v2-closeup-poster.webp"><source src="/img/photos/ferrofluid-v2-closeup.webm" type="video/webm"><source src="/img/photos/ferrofluid-v2-closeup.mp4" type="video/mp4"></video></div>
 
-The printed v2 stack on my bench, with the ferrofluid spiking to the music. The clip has no sound on purpose, so there's no copyrighted music in it. The ReSpeaker is still sitting outside the case on test leads here.
+A close-up of the bottle: the ferrofluid jumps, splits and pulls back together with the music. The clips in this post have no sound on purpose, so there's no copyrighted music in them.
 
 ![The printed v2 speaker: red cap with the bottle, green deck on pillars, blue speaker box and legs, with the ReSpeaker board lit up blue beside it](/img/photos/ferrofluid-v2-assembled-leds.webp)
 
@@ -107,6 +107,10 @@ Until now the coil only followed the bass. Now there's a setting called **Ferrof
 - **Auto:** bass for music and voice while the assistant is talking.
 
 So the bottle reacts when the assistant answers, not only when music plays.
+
+<div class="vid"><video controls aria-label="The v2 speaker on the bench, with the ferrofluid moving to music (no sound)" muted loop playsinline preload="metadata" poster="/img/photos/ferrofluid-v2-demo-poster.webp"><source src="/img/photos/ferrofluid-v2-demo.webm" type="video/webm"><source src="/img/photos/ferrofluid-v2-demo.mp4" type="video/mp4"></video></div>
+
+The whole v2 stack on my bench, with the ferrofluid spiking to the music. The ReSpeaker is still sitting outside the case on test leads here.
 
 ![The ferrofluid in the bottle on top of the case, pulled into a blob by the electromagnet behind it](/img/photos/ferrofluid-v2-bottle.webp)
 

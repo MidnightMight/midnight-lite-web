@@ -62,6 +62,6 @@ Every connection, part choice and calculation is written up with datasheet page 
 - **Ferrofluid:** follows the bass of the music, or the voice while the assistant talks.
 - **Wake word:** my own "Hey Gemma", trained on my voice and on the speaker's own music.
 
-<div class="vid"><video controls muted loop playsinline preload="metadata" poster="/img/photos/ferrofluid-v2-demo-poster.webp" aria-label="The v2 speaker on the bench, with the ferrofluid moving to music (no sound)"><source src="/img/photos/ferrofluid-v2-demo.webm" type="video/webm"><source src="/img/photos/ferrofluid-v2-demo.mp4" type="video/mp4"></video></div>
+<div class="vid"><video controls aria-label="Close-up of the ferrofluid in the bottle, blobs jumping and splitting to the music (no sound)" muted loop playsinline preload="metadata" poster="/img/photos/ferrofluid-v2-closeup-poster.webp"><source src="/img/photos/ferrofluid-v2-closeup.webm" type="video/webm"><source src="/img/photos/ferrofluid-v2-closeup.mp4" type="video/mp4"></video></div>
 
 Next: mount the boards inside, measure the new box and retune the EQ, then cover it in fabric.
