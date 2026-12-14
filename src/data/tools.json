@@ -12,7 +12,7 @@
       "image": "/img/tools/route-planner.jpg"
     },
     {
-      "title": "EUC World data visualiser",
+      "title": "EUC World ride log viewer",
       "status": "live",
       "tags": [
         "EUC",
@@ -20,7 +20,7 @@
       ],
       "text": "Upload an EUC World ride log (CSV) to see your route on a map plus speed, battery and temperature charts.",
       "url": "/tools/euc-visualiser/",
-      "image": ""
+      "image": "/img/tools/euc-visualiser.jpg"
     }
   ]
 }

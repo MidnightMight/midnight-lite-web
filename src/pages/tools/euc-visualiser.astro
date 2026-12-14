@@ -1,15 +1,105 @@
 ---
 import Base from "../../layouts/Base.astro";
 import EucDashboard from "../../euc/EUC_App.jsx";
+import { site } from "../../lib/site";
+
+const URL_SELF = "https://www.midnight-lite.com/tools/euc-visualiser/";
+// Search: the FAQ below is shown on the page and mirrored in FAQPage structured data (keep the two in step).
+const FAQ = [
+  ["What file does it need?",
+    "A ride log exported from the EUC World app as a CSV file. The first row must be the column names (speed, battery, power, gps_lat, gps_lon and so on). Other CSV files with a header row also load, but the map and trip stats expect EUC World's column names."],
+  ["Is my ride log uploaded anywhere?",
+    "No. The file is read by your browser on your own device and never sent to Midnight Lite or anyone else. Only the map tiles are downloaded, from OpenStreetMap, and you can switch to the plain outline view to avoid even that."],
+  ["Which charts can I see?",
+    "Any column in the log, against time or any other column: speed, GPS speed, power, voltage, current, battery, wheel, motor and battery temperatures, tilt, roll, altitude and distance. Pick one X axis and as many Y values as you like."],
+  ["Why doesn't my route show on the map?",
+    "The map needs the gps_lat and gps_lon columns, which EUC World only fills in when GPS logging was on for that ride. Without them the charts and trip stats still work."],
+  ["Does it work with my wheel?",
+    "It reads the log, not the wheel, so it works with any electric unicycle EUC World supports (Begode, InMotion, King Song, Leaperkim/Veteran and others)."],
+  ["Is it free?",
+    "Yes, with no account and no ads. It is a small tool I built for my own rides."],
+];
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "WebApplication", name: "EUC World ride log viewer",
+    alternateName: "EUC World data visualiser", url: URL_SELF,
+    applicationCategory: "UtilitiesApplication", operatingSystem: "Any (web browser)", browserRequirements: "Requires JavaScript",
+    isAccessibleForFree: true, offers: { "@type": "Offer", price: "0", priceCurrency: "AUD" },
+    description: "Free viewer for EUC World electric unicycle ride logs. Load the CSV and see the route on a map, trip stats, and charts of speed, power, battery, voltage and temperatures. Runs in your browser; the file never leaves your device.",
+    featureList: ["Route on an OpenStreetMap map or as an outline", "Trip stats: distance, top speed, battery used, average power, start and end time", "Chart any logged value against time or another value", "Nothing uploaded: the file is read in your browser"],
+    author: { "@type": "Organization", name: site.name, url: "https://www.midnight-lite.com/" } },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Tools", item: "https://www.midnight-lite.com/tools/" },
+    { "@type": "ListItem", position: 2, name: "EUC World ride log viewer", item: URL_SELF }] },
+  { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) },
+];
 ---
-<Base title="EUC World data visualiser" page="tools" description="Upload an EUC World CSV export and see your route on a map plus speed, power, battery and temperature charts. Runs entirely in your browser.">
+<Base title="EUC World ride log viewer: maps and charts" page="tools" image="/img/tools/euc-visualiser.jpg"
+  description="Free EUC World ride log viewer. Load your electric unicycle CSV to see the route on a map plus speed, power, battery and temperature charts. Nothing is uploaded.">
+  <Fragment slot="head">{jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}</Fragment>
   <section class="page-hero" style="padding-bottom:16px">
     <div class="wrap">
-      <p class="eyebrow"><a href="/tools/">Tools</a></p>
-      <h1>EUC World data visualiser</h1>
-      <p>Upload an EUC World ride log (CSV). Everything runs in your browser; the file never leaves your computer.</p>
+      <p class="eyebrow"><a href="/tools/">Tools</a> · Electric unicycles</p>
+      <h1>EUC World ride log viewer</h1>
+      <p>Load an EUC World ride log (CSV) from your electric unicycle and see the route on a map, the trip stats, and
+        charts of speed, power, battery and temperatures. Everything runs in your browser; the file never leaves your device.</p>
     </div>
   </section>
   <!-- React app; client:only keeps MUI, Recharts and Leaflet off every other page. -->
   <section style="padding-top:0"><div class="wrap euc"><EucDashboard client:only="react" /></div></section>
+
+  <!-- Plain HTML below the app, so search engines (and people) can read what the tool does. -->
+  <section class="euc-about">
+    <div class="wrap prose">
+      <h2>How to use it</h2>
+      <p>No ride log handy? <a href="/data/euc/sample-ride-euc-world.csv" download>Download a sample ride</a> (made-up data for a 7.8 km ride along the Brisbane River) and load that.</p>
+      <ol class="euc-steps">
+        <li>
+          <p>Export the ride you want from the EUC World app as a CSV file and copy it to this device. Then choose
+            the file at the top of this page. It loads straight away.</p>
+          <img src="/img/tools/euc/step-1-load.webp" width="1100" height="381" loading="lazy"
+            alt="The EUC World ride log viewer before a file is loaded, with the Choose File button for the CSV">
+        </li>
+        <li>
+          <p>The trip stats appear on the left: distance, top speed, battery at the start and end, average power and
+            the start and end time. Pick what to chart: time (or anything else) across the bottom, and one or more
+            values such as <code>speed</code>, <code>power</code>, <code>battery</code> or <code>temp_motor</code> up the side.</p>
+          <img src="/img/tools/euc/step-2-stats-and-chart.webp" width="1100" height="915" loading="lazy"
+            alt="Trip stats for a 7.8 km sample ride next to a chart of speed over time, with the X and Y axis pickers above it">
+        </li>
+        <li>
+          <p>Further down, the route is drawn on the map from the log's GPS points. Switch to <strong>SVG</strong> for a
+            plain outline without map tiles. Under the map, a preview table shows the first rows of the log.</p>
+          <img src="/img/tools/euc/step-3-map.webp" width="1100" height="815" loading="lazy"
+            alt="The sample ride's route drawn in blue on an OpenStreetMap map of Brisbane, from Toowong to Kangaroo Point">
+        </li>
+      </ol>
+
+      <h2>What it shows</h2>
+      <ul>
+        <li><strong>Route map</strong> from the log's GPS points, on OpenStreetMap or as an outline.</li>
+        <li><strong>Trip stats:</strong> distance, top speed, battery at the start and end, average power, and start and end time.</li>
+        <li><strong>Charts</strong> of any logged value: speed and GPS speed (km/h), power (W), voltage (V), current (A),
+          battery (%), wheel, motor and battery temperatures (°C), tilt and roll (°), altitude and distance (m).</li>
+      </ul>
+      <p>Useful for checking how hard a climb worked the motor, how fast the battery dropped, or whether the wheel ran hot on a long ride.</p>
+
+      <h2>Questions</h2>
+      {FAQ.map(([q, a]) => <details class="euc-faq"><summary>{q}</summary><p>{a}</p></details>)}
+
+      <h2>More</h2>
+      <p>Why and how I built it: <a href="/projects/euc-visualiser/">the EUC visualiser project</a>. Planning a ride around
+        Brisbane? The <a href="/tools/route-planner/">bike and e-scooter route planner</a> has an EUC mode that follows
+        Queensland's rules for personal mobility devices.</p>
+    </div>
+  </section>
 </Base>
+
+<style>
+  .euc-about { padding: 24px 0 56px; }
+  .euc-faq { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .euc-faq summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+  .euc-faq p { margin: 0 0 12px; color: var(--muted); }
+  .euc-steps { padding-left: 1.3em; }
+  .euc-steps li { margin-bottom: 28px; }
+  .euc-steps img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); margin-top: 10px; }
+</style>

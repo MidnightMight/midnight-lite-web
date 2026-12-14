@@ -214,6 +214,24 @@ const jsonld = [
         <li><strong>Directions you can take with you:</strong> turn-by-turn steps with Street View links, GPX for your bike computer or phone,
           and a large-print page you can print or save as a PDF.</li>
       </ul>
+      <h2>What it looks like</h2>
+      <figure class="pmd-fig">
+        <img src="/img/uploads/route-planner-desktop.webp" width="1400" height="860" loading="lazy"
+          alt="The route planner on a desktop: a 35 km bike ride from Redcliffe to Brisbane city with a break stop">
+        <figcaption>On a computer: a 35 km ride from Redcliffe to the city, with a break stop on the way.</figcaption>
+      </figure>
+      <figure class="pmd-fig">
+        <img src="/img/uploads/route-planner-phone.webp" width="1200" height="1263" loading="lazy" style="max-width:440px"
+          alt="The route planner on a phone: choosing bicycle, e-bike or e-scooter, then the route with a stop">
+        <figcaption>On a phone: pick how you ride, then set the start, finish and any stops.</figcaption>
+      </figure>
+      <figure class="pmd-fig">
+        <img src="/img/uploads/route-planner-panels.webp" width="1220" height="560" loading="lazy"
+          alt="The planner's road rules table, turn-by-turn directions with a rest stop, and Google Maps links">
+        <figcaption>The rules it follows for your ride, turn-by-turn directions, and the route split into Google Maps parts.</figcaption>
+      </figure>
+      <p>More pictures and the story behind it: <a href="/blog/ride-route-planner/">building the ride route planner</a>.</p>
+
       <h2>Questions</h2>
       {FAQ.map(([q, a]) => <details class="pmd-faq"><summary>{q}</summary><p>{a}</p></details>)}
       <p class="hint">Rules checked {RULES_CHECKED}. Spotted something out of date, or know a speed limit the map is missing? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
@@ -225,6 +243,9 @@ const jsonld = [
   .pmd [hidden] { display: none !important; }
   .pmd-head { padding: 28px 0 12px; }
   .pmd-about { padding: 40px 0 56px; }
+  .pmd-fig { margin: 18px 0 26px; }
+  .pmd-fig img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+  .pmd-fig figcaption { color: var(--muted); font-size: .92rem; margin-top: 6px; }
   .pmd-faq { border-bottom: 1px solid var(--line); padding: 4px 0; }
   .pmd-faq summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
   .pmd-faq p { margin: 0 0 12px; color: var(--muted); }
@@ -337,6 +358,8 @@ const jsonld = [
   .pmd-dirs li.stop button { color: #6b4500; font-weight: 600; }
   #pmd-print tr.stop td { background: #fff6dd; }
   .pmd-dirs .brk, #pmd-print .brk { font-size: 13px; font-weight: 600; color: #8a5a00; margin-top: 4px; }
+  .pmd-style { display: flex; align-items: center; gap: 6px; padding: 3px 6px 3px 8px; background: #fff; font: 600 12px/1 var(--font-body); color: #333; }
+  .pmd-style select { font: inherit; border: 0; background: transparent; color: inherit; padding: 4px 2px; cursor: pointer; }
   .pmd-light { width: 18px; height: 18px; border-radius: 50%; background: #222; border: 2px solid #fff; box-shadow: 0 1px 3px rgba(0,0,0,.4);
     display: grid; place-items: center; font-size: 10px; line-height: 1; }
   .pmd-rest { display: inline-block; height: 22px; padding: 0 6px; border-radius: 11px; background: #e0a100; border: 2px solid #fff;
@@ -507,14 +530,34 @@ const jsonld = [
   const TILES_URL = import.meta.env.PUBLIC_TILES_URL;
   const OSM_ATTR = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
   const osmTiles = () => L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: OSM_ATTR }).addTo(map);
+  // (the style picker's "OSM classic" uses these too: OpenStreetMap's own servers, only for people who pick it)
   async function ownTiles() {
     try {
       const res = await fetch(TILES_URL, { headers: { Range: "bytes=0-126" }, signal: AbortSignal.timeout(4000) });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const { leafletLayer } = await import("protomaps-leaflet");
-      const dark = matchMedia("(prefers-color-scheme: dark)").matches;
-      leafletLayer({ url: TILES_URL, flavor: dark ? "dark" : "light", lang: "en", maxZoom: 19,
-        attribution: `${OSM_ATTR} · <a href="https://protomaps.com">Protomaps</a>` }).addTo(map);
+      // map style picker (own tiles only: OSM's raster tiles come in one style). "auto" follows the device's dark mode.
+      const STYLES = [["auto", "Auto"], ["light", "Light"], ["dark", "Dark"], ["grayscale", "Grey"], ["white", "White"], ["black", "Black"], ["osm", "OSM classic"]];
+      let base = null;
+      const setStyle = (st) => {
+        const flavor = st === "auto" || !STYLES.some(([k]) => k === st) ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : st;
+        base?.remove();
+        if (st === "osm") { base = osmTiles(); base.bringToBack(); return; }
+        base = leafletLayer({ url: TILES_URL, flavor, lang: "en", maxZoom: 19,
+          attribution: `${OSM_ATTR} · <a href="https://protomaps.com">Protomaps</a>` }).addTo(map);
+        base.bringToBack();
+      };
+      const saved = store.get("ride-map-style") || "auto";
+      setStyle(saved);
+      const picker = L.control({ position: "topright" });
+      picker.onAdd = () => {
+        const box = L.DomUtil.create("label", "leaflet-bar pmd-style");
+        box.innerHTML = `<span>Map</span><select aria-label="Map style">${STYLES.map(([k, t]) => `<option value="${k}"${k === saved ? " selected" : ""}>${t}</option>`).join("")}</select>`;
+        L.DomEvent.disableClickPropagation(box);
+        box.querySelector("select").onchange = (e) => { store.set("ride-map-style", e.target.value); setStyle(e.target.value); };
+        return box;
+      };
+      picker.addTo(map);
     } catch {
       osmTiles();
     }

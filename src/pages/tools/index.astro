@@ -1,20 +1,29 @@
 ---
 import Base from "../../layouts/Base.astro";
 import data from "../../data/tools.json";
+const live = data.tools.filter((t) => t.status === "live");
+const jsonld = [
+  { "@context": "https://schema.org", "@type": "ItemList", name: "Free web tools from Midnight Lite",
+    itemListElement: live.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.title, url: new URL(t.url, Astro.site).href })) },
+  { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: new URL("/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Tools", item: new URL("/tools/", Astro.site).href }] },
+];
 ---
-<Base title="Tools" page="tools" description="Free browser tools from Midnight Lite, like the EUC World ride-log visualiser. Nothing you upload leaves your computer.">
+<Base title="Free tools for riders and makers" page="tools" description="Free browser tools: a bike and e-scooter route planner for Brisbane and SE Queensland, and an EUC World ride log viewer. No account, nothing uploaded.">
+  <Fragment slot="head">{jsonld.map((j) => <script type="application/ld+json" set:html={JSON.stringify(j)} />)}</Fragment>
   <section class="page-hero">
     <div class="wrap">
       <p class="eyebrow">Free web tools</p>
       <h1>Tools</h1>
-      <p>Small apps I built for my own projects, free to use in your browser. Nothing you upload leaves your computer.</p>
+      <p>Small apps I built for my own riding and projects, free to use in your browser with no account. They run on your device: ride logs and routes are never sent to Midnight Lite.</p>
     </div>
   </section>
   <section style="padding-top:20px">
     <div class="wrap">
       <div class="grid c3">{data.tools.map((t) =>
         <a class="card top-amber" href={t.url}>
-          <div class="thumb">{t.image ? <img src={t.image} alt=""> : <span class="ph">{t.title}</span>}</div>
+          <div class="thumb">{t.image ? <img src={t.image} alt={`${t.title} screenshot`} loading="lazy"> : <span class="ph">{t.title}</span>}</div>
           <div class="body"><div class="meta"><span class={`status ${t.status === "live" ? "done" : "soon"}`}>{t.status === "live" ? "Live" : "Idea"}</span>{t.tags.map((g) => <span class="tag">{g}</span>)}</div>
             <h3>{t.title}</h3><p>{t.text}</p></div>
         </a>)}</div>
