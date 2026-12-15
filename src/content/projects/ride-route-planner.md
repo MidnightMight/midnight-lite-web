@@ -76,6 +76,8 @@ The defaults are in **bold**.
 - **Warnings** appear when you'll walk a "dismount" section, use a ferry, or ride a road whose speed limit isn't in the map ("speed limit not mapped: check the signs").
 - **Turn-by-turn steps** each have a Street View link, so you can see the turn before you ride it.
 
+![An e-scooter route with a warning: the orange stretch is a main road with no speed limit in the map](/img/uploads/route-planner-speed-limit-warning.webp)
+
 ![The rules table, turn-by-turn steps with a rest stop, and the Google Maps parts](/img/uploads/route-planner-panels.webp)
 
 ## Taking it with you
@@ -91,6 +93,8 @@ The defaults are in **bold**.
 
 - **Full screen** gives the map the whole window. On a computer the **Expand** button widens the panel and shrinks the map to a corner.
 - **Map style:** the "Map" picker in the corner switches between Auto (follows your device's dark mode), Light, Dark, Grey, White, Black and OSM classic. Your choice is remembered.
+
+![The same ride in four map styles: Light, Dark, Grey and Black](/img/uploads/route-planner-map-styles.webp)
 
 ## Privacy
 

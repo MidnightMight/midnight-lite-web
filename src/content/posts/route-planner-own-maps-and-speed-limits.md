@@ -4,7 +4,7 @@ description: What changed in the ride route planner after launch. Self-hosted ma
 date: 2026-12-15T12:00:00+10:00
 topic: web
 project: ride-route-planner
-cover: /img/uploads/route-planner-desktop.webp
+cover: /img/uploads/route-planner-map-styles.webp
 video: ''
 draft: false
 ---
@@ -37,6 +37,8 @@ With my own tiles I can draw the map in different styles. The **Map** picker in 
 
 Your choice is remembered.
 
+![The same bike ride from South Brisbane towards Toowong in four map styles: Light, Dark, Grey and Black](/img/uploads/route-planner-map-styles.webp)
+
 ## Traffic lights
 
 The planner now knows where the mapped traffic lights are. They show as 🚦 on the map, the steps say things like "At the traffic lights, turn left" or "(2 sets of traffic lights)", and each set counts as about 20 seconds of waiting. So when two routes are nearly the same length, it picks the one with fewer lights.
@@ -53,6 +55,8 @@ For e-scooters and EUCs, the speed limit decides everything: 60 km/h or less is 
 2. **Use them like other main roads, a little less, with a warning.** This is the one I kept.
 
 The warning says to ride them only where signed 60 km/h or less, and has an email link with the road names already filled in. When someone tells me a limit, it goes into the next data build.
+
+![An e-scooter route from Kenmore to Grandview Road: the orange stretch is Pullenvale Road, which has no speed limit in the map, and the panel warns to ride it only where signed 60 km/h or less](/img/uploads/route-planner-speed-limit-warning.webp)
 
 I didn't use Queensland's default limits (50 km/h in town, 100 km/h outside). They only apply to roads with no signs, and main roads are almost always signed.
 
