@@ -280,3 +280,22 @@ a.card:hover { text-decoration: none; transform: translateY(-3px); box-shadow: 0
 .chart-dialog::backdrop { background: rgba(8, 17, 31, .6); }
 .chart-dialog .chart-title { padding-right: 2rem; margin-bottom: 8px; }
 .chart-close { position: absolute; top: 10px; right: 12px; font-size: 1.6rem; line-height: 1; background: none; border: 0; color: var(--muted); cursor: pointer; }
+/* Phones: keep galleries a compact 2-column grid of square thumbnails. Without this, the phone rule for single photos
+   (190px-tall strips with a "Tap to enlarge" badge) turned every gallery photo into its own full-width strip. */
+@media (max-width: 720px) {
+  .prose .gallery { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .prose .gallery p img { height: auto; aspect-ratio: 1; }
+  .prose .gallery p::after { content: none; }
+}
+/* Gallery extras: wider in build logs on a computer, a gentle hover, the description on hover, a keyboard focus ring. */
+.prose.post-wide > .gallery { max-width: 100%; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.prose .gallery p { position: relative; overflow: hidden; border-radius: 10px; }
+.prose .gallery img { border-radius: 10px; transition: transform .25s ease, filter .25s ease; }
+.prose [role="button"]:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 10px; }
+@media (hover: hover) and (min-width: 721px) {
+  .prose .gallery p:hover img { transform: scale(1.03); filter: brightness(1.05); }
+  .prose .gallery p[data-caption]::after { content: attr(data-caption); position: absolute; left: 0; right: 0; bottom: 0; padding: 22px 10px 8px;
+    color: #fff; font-size: .82rem; line-height: 1.3; background: linear-gradient(transparent, rgba(0,0,0,.72)); opacity: 0; transition: opacity .2s ease;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; pointer-events: none; }
+  .prose .gallery p[data-caption]:hover::after, .prose .gallery p[data-caption]:focus-visible::after { opacity: 1; }
+}
