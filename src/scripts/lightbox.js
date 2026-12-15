@@ -69,6 +69,10 @@ document.addEventListener('DOMContentLoaded', function () {
             lightboxImg.alt          = img.alt;
             lightboxCaption.textContent = captionEl ? captionEl.textContent : (img.title || img.alt || '');
         }
+        if (galleryItems.length > 1) {
+            var count = lightboxCaption.textContent ? '  ·  ' : '';
+            lightboxCaption.textContent += count + (index + 1) + ' / ' + galleryItems.length;
+        }
         lightbox.classList.add('open');
         document.body.style.overflow = 'hidden';
         // Hide nav arrows when there is only one image
@@ -83,10 +87,14 @@ document.addEventListener('DOMContentLoaded', function () {
         lightboxVid.removeAttribute('src'); lightboxVid.innerHTML = ''; lightboxVid.load();
     }
 
+    var opener = null;      // the photo that opened the lightbox gets the keyboard focus back on close
+
     function closeLightbox() {
         stopVideo();
         lightbox.classList.remove('open');
         document.body.style.overflow = '';
+        if (opener && opener.focus) opener.focus({ preventScroll: true });
+        opener = null;
     }
 
     function showNext() {
@@ -104,9 +112,35 @@ document.addEventListener('DOMContentLoaded', function () {
             // On a computer a video plays where it is (its own controls); on a phone a tap opens it large.
             if (item.classList.contains('vid') && !small.matches) return;
             e.preventDefault();
+            opener = item;
             openLightbox(index);
         });
+        // Photos can be opened from the keyboard too: Tab to one, then Enter or Space.
+        var img = item.querySelector('img');
+        if (img && !item.classList.contains('vid') && !item.hasAttribute('tabindex') && item.tagName !== 'A') {
+            item.setAttribute('tabindex', '0');
+            item.setAttribute('role', 'button');
+            item.setAttribute('aria-label', 'Open photo' + (img.alt ? ': ' + img.alt : ''));
+            item.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); opener = item; openLightbox(index); }
+            });
+        }
+        // In a gallery, the photo's description shows on hover (computer only, see .gallery CSS).
+        if (img && img.alt && item.closest('.gallery')) item.setAttribute('data-caption', img.alt);
     });
+
+    // Swipe left or right in the lightbox to go through the photos (not on the video, where a swipe scrubs).
+    var touchX = null, touchY = null;
+    lightbox.addEventListener('touchstart', function (e) {
+        if (e.touches.length !== 1 || e.target === lightboxVid) { touchX = null; return; }
+        touchX = e.touches[0].clientX; touchY = e.touches[0].clientY;
+    }, { passive: true });
+    lightbox.addEventListener('touchend', function (e) {
+        if (touchX === null || galleryItems.length < 2) return;
+        var dx = e.changedTouches[0].clientX - touchX, dy = e.changedTouches[0].clientY - touchY;
+        touchX = null;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy)) { if (dx < 0) showNext(); else showPrev(); }
+    }, { passive: true });
 
     closeBtn.addEventListener('click', closeLightbox);
     nextBtn.addEventListener('click', showNext);
