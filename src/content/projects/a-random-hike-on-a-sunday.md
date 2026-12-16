@@ -7,7 +7,7 @@ topics:
 tags:
   - Photography
 cover: /img/uploads/20261122_roadtrip_cs_12-15-2026-30.webp
-order: 100
+order: 3
 featured: true
 started: ''
 skills: ''
