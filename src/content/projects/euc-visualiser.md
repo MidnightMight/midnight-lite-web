@@ -2,14 +2,22 @@
 title: EUC World data visualiser
 summary: Upload an EUC World ride log and see your route on a map plus speed, battery and temperature charts.
 status: live
-topics: [web]
-tags: [React, EUC]
-order: 3
+topics:
+  - web
+tags:
+  - React
+  - EUC
+cover: ''
+order: 100
 featured: false
 started: Mar 2025
 skills: React, data visualisation
 tools: React, Leaflet, Recharts
+cost: ''
+video: ''
 link: /tools/euc-visualiser/
+files: []
+draft: false
 ---
 
 ## Why I built it
